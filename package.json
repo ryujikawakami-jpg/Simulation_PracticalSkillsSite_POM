@@ -4,7 +4,9 @@
   "description": "Playwright E2E テスト練習環境 — BookShelf",
   "scripts": {
     "test": "npx playwright test",
-    "test:answers": "TEST_DIR=answers npx playwright test"
+    "test:answers": "TEST_DIR=answers npx playwright test",
+    "mock5": "npx playwright test -c mock5",
+    "mock5:answers": "npx playwright test -c mock5/answers.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0"
