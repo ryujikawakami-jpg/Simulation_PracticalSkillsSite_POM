@@ -22,11 +22,17 @@ test.describe('問題① 書籍一覧の絞り込み', () => {
     await bookPage.navigate();
   });
 
-  test.fixme('（選んだ観点を表すテスト名に書き換える）', async () => {
+  test('ジャンル fiction と著者 山田 の組み合わせで0件メッセージが表示される', async ({ page }) => {
     // Arrange
+    const genreSelect = page.locator('select').nth(0);
+    const authorSelect = page.locator('select').nth(1);
 
     // Act
+    await genreSelect.selectOption('fiction');
+    await authorSelect.selectOption('山田');
 
     // Assert
+    await expect(page.getByText('書籍が見つかりません')).toBeVisible();
+    await expect(page.getByText('条件を変えて検索してみてください')).toBeVisible();
   });
 });

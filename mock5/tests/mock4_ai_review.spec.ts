@@ -19,15 +19,18 @@ test.describe('問題④ AIが書いたテストの検証', () => {
   });
 
   test('著者名が空なら著者を追加できない', async ({ page }) => {
-    // Arrange
+   // Arrange
     await page.getByTestId('nav-authors').click();
+    const authorCards = page.locator('.member-card');
+    await expect(authorCards).toHaveCount(3);
     await page.getByTestId('add-author-btn').click();
 
     // Act
     await page.getByTestId('author-add-send').click();
 
     // Assert
-    expect(page.getByTestId('author-name-error')).toBeTruthy();
-    await expect(page.locator('.member-card')).toHaveCount(3);
+    await expect(page.getByText('著者名を入力してください')).toBeVisible();
+    await expect(authorCards).toHaveCount(3);
+    await expect(page.getByTestId('author-add-send')).toBeVisible();
   });
 });
